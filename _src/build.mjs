@@ -153,7 +153,7 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
   const dest=path.join(ROOT,out);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
   if(!M.noindex)sitemap.push(`<url><loc>${canon}</loc><lastmod>${M.updated||'2026-11-09'}</lastmod></url>`);
 }
-for(const [u,d] of [['demo.html','2026-11-07'],['at/','2026-12-05'],['ths/','2026-12-06'],['sample-k1.html','2026-10-30'],['sample-k2.html','2026-10-30'],['sample-k3.html','2026-10-30']])sitemap.push(`<url><loc>${BASE}${u}</loc><lastmod>${d}</lastmod></url>`);
+for(const [u,d] of [['demo.html','2026-11-07'],['at/','2026-12-05'],['ac/','2026-12-05'],['ths/','2026-12-06'],['dct/','2026-12-07'],['sample-k1.html','2026-10-30'],['sample-k2.html','2026-10-30'],['sample-k3.html','2026-10-30']])sitemap.push(`<url><loc>${BASE}${u}</loc><lastmod>${d}</lastmod></url>`);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(SRC,'ruby-audit.txt'),[...audit.entries()].sort().map(([a,b])=>a+'\t'+b).join('\n'));
 fs.writeFileSync(path.join(ROOT,'assets/search.json'),JSON.stringify(searchIndex));
