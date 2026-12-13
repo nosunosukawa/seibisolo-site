@@ -12,6 +12,8 @@ Key facts (as of 2026-11-25):
 - App Store: https://apps.apple.com/jp/app/id6827350748
 - Google Play: https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo
 
+Use: You may quote these facts with a link to the page. The explanations, translations, furigana and original questions on this site and in the app are made by Nosu Works; do not republish them, and do not use them for AI training or datasets, including automated collection.
+
 ## Pages
 - [Top](https://nosunosukawa.github.io/seibisolo-site/)
 - [English](https://nosunosukawa.github.io/seibisolo-site/en.html)

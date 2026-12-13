@@ -76,7 +76,7 @@ const urlOf=o=>o.replace(/index\.html$/,'');
 const sitemap=[];const searchIndex=[];
 for(const pg of all){
   const {meta:M,out}=pg;const depth=out.split('/').length-1,up='../'.repeat(depth);
-  if(M.raw){const html=pg.body.replace(/@\//g,up||'./').replaceAll('{{STORE}}',STORE);const b=html.indexOf('<body');const dest=path.join(ROOT,out);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html.slice(0,b)+addRuby(html.slice(b)));continue}
+  if(M.raw){let html=pg.body.replace(/@\//g,up||'./').replaceAll('{{STORE}}',STORE);if(!html.includes('noimageai'))html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="robots" content="noai, noimageai">');const b=html.indexOf('<body');const dest=path.join(ROOT,out);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html.slice(0,b)+addRuby(html.slice(b)));continue}
   const lang=M.lang||'ja',isJa=lang==='ja';
   const rel=s=>s.replace(/@\//g,up||'./').replace(/\.\/\.\//g,'./');
   const here=urlOf(out);
@@ -97,6 +97,7 @@ for(const pg of all){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>${M.title}${M.title.includes('ふりがな整備士')?'':'｜ふりがな整備士'}</title>
 <meta name="description" content="${M.desc}">
 ${M.noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${canon}">`}
@@ -134,8 +135,8 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
 <div><h2>作り方と誤り</h2><ul><li><a href="@/about/">作っている人</a></li><li><a href="@/about/editorial.html">作り方の決まり</a></li><li><a href="@/about/errata.html">誤りの報告と訂正</a></li><li><a href="@/about/changelog.html">変更の記録</a></li><li><a href="@/about/accessibility.html">読みやすさの方針</a></li></ul></div>
 <div><h2>困ったとき</h2><ul><li><a href="@/support.html">サポート</a></li><li><a href="@/privacy.html">プライバシー</a></li><li><a href="mailto:nosunosukawa@gmail.com">お問い合わせ</a></li></ul></div>
 </div>
-<p class="disc" data-noruby>このアプリとサイトは個人が作成したもので、一般社団法人 日本自動車整備振興会連合会（日整連）の公認・監修は受けていません。公開されている過去問にふりがな・訳・解説を付けて提供することについては、2026年10月に日整連へ書面で問い合わせ、許諾は不要との回答を得ています。試験の正式な情報は、日整連と各地の自動車整備振興会の発表で確かめてください。<br>© 2026 のす工房（Nosu Works）</p>
-</div></footer>`:`<footer class="foot"><div class="w"><p class="disc">${M.disc||'This app and site are made by an individual and are not endorsed or supervised by JASPA. In October 2026 we asked JASPA in writing about offering its published past questions with furigana, translations and explanations, and JASPA replied that permission is not required.'}<br>© 2026 Nosu Works · <a href="mailto:nosunosukawa@gmail.com">nosunosukawa@gmail.com</a></p></div></footer>`;
+<p class="disc" data-noruby>このアプリとサイトは個人が作成したもので、一般社団法人 日本自動車整備振興会連合会（日整連）の公認・監修は受けていません。公開されている過去問にふりがな・訳・解説を付けて提供することについては、2026年10月に日整連へ書面で問い合わせ、許諾は不要との回答を得ています。試験の正式な情報は、日整連と各地の自動車整備振興会の発表で確かめてください。<br>このサイトとアプリの解説・訳・ふりがな・独自の問題は、のす工房が作成したものです。転載・再配布と、AI の学習やデータセットへの利用（自動での収集を含みます）はお断りします（<a href="@/about/editorial.html#use">利用について</a>）。<br>© 2026 のす工房（Nosu Works）</p>
+</div></footer>`:`<footer class="foot"><div class="w"><p class="disc">${M.disc||'This app and site are made by an individual and are not endorsed or supervised by JASPA. In October 2026 we asked JASPA in writing about offering its published past questions with furigana, translations and explanations, and JASPA replied that permission is not required.'}<br>The explanations, translations, furigana and original questions on this site and in the app are made by Nosu Works. Do not republish or redistribute them, and do not use them for AI training or datasets, including automated collection.<br>© 2026 Nosu Works · <a href="mailto:nosunosukawa@gmail.com">nosunosukawa@gmail.com</a></p></div></footer>`;
   const sec=SECTIONS.find(x=>x.items.some(([,u])=>u===here));
   const sideList=sec?sec.items.map(([t,u])=>`<li><a href="@/${u}"${u===here?' aria-current="page"':''}>${t}</a></li>`).join(''):'';
   const side=sec?`<aside class="side" aria-label="${sec.title}のページ"><h2><a href="@/${sec.items[0][1]}">${sec.title}</a></h2><ul>${sideList}</ul></aside>`:'';
