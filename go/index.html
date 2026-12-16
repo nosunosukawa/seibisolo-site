@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, noai, noimageai">
+<title>アプリを入れる｜ふりがな整備士</title>
+<meta name="description" content="ふりがな整備士の iPhone 版（App Store）と Android 版（Google Play）への入口です。">
+<meta property="og:title" content="ふりがな整備士">
+<meta property="og:description" content="自動車整備士の学科試験の過去問に、ふりがなと7か国語の参考訳。iPhone 版と Android 版があります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nosunosukawa.github.io/seibisolo-site/go/">
+<meta property="og:site_name" content="ふりがな整備士">
+<meta property="og:image" content="https://nosunosukawa.github.io/seibisolo-site/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=20261110h">
+<script>
+/* 端末で行き先を振り分ける。?c= は出どころの印（英数字と _ だけ。無ければ ig_story）、?s= は utm_source（無ければ instagram）。 */
+(function(){
+  var IOS='https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&ct=',
+      AND='https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&referrer=';
+  function pick(k,d){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search||'');return m&&/^[A-Za-z0-9_]{1,40}$/.test(m[1])?m[1]:d}
+  var c=pick('c','ig_story'),s=pick('s','instagram');
+  var ios=IOS+c+'&mt=8',and=AND+'utm_source%3D'+s+'%26utm_campaign%3D'+c;
+  var ua=navigator.userAgent||'',os='';
+  if(/Android/i.test(ua))os='and';
+  else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))os='ios';
+  window.__go={os:os,ios:ios,and:and};
+  if(os)document.documentElement.className+=' go-'+os;
+})();
+</script>
+<script>(function(){var d=document.documentElement,r=null,f=null;try{r=localStorage.getItem('ruby');f=localStorage.getItem('fs')}catch(e){}var ja=/^ja/i.test(navigator.language||'ja');if(r==='0'||(r===null&&ja))d.classList.add('noruby');if(f)d.classList.add(f)})()</script>
+<style>
+.go{max-width:560px;padding:28px 0 40px}
+.go .icon{width:84px;height:84px;border-radius:19px;display:block;margin:0 0 16px;border:1px solid var(--line)}
+.go h1{margin:0 0 8px}
+.go .acts{flex-direction:column;align-items:stretch;gap:12px;margin:22px 0 18px}
+.go .btn{text-align:center;padding:16px 26px;font-size:17px}
+.go .wait{display:none;font-weight:700}
+html.go-ios .go .wait,html.go-and .go .wait{display:block}
+html.go-ios .go #b-and,html.go-and .go #b-ios{background:#fff;color:var(--ink);border:1px solid var(--line2)}
+html.go-and .go .acts{flex-direction:column-reverse}
+</style>
+</head>
+<body>
+<header class="top"><div class="w top-in">
+<a class="brand" href="../">ふりがな<ruby>整備士<rp>(</rp><rt>せいびし</rt><rp>)</rp></ruby><small><ruby>自動車<rp>(</rp><rt>じどうしゃ</rt><rp>)</rp></ruby><ruby>整備士<rp>(</rp><rt>せいびし</rt><rp>)</rp></ruby> <ruby>学科<rp>(</rp><rt>がっか</rt><rp>)</rp></ruby><ruby>試験<rp>(</rp><rt>しけん</rt><rp>)</rp></ruby>の<ruby>情報<rp>(</rp><rt>じょうほう</rt><rp>)</rp></ruby>と<ruby>過去問<rp>(</rp><rt>かこもん</rt><rp>)</rp></ruby>アプリ</small></a>
+</div></header>
+<div class="w"><div class="single"><main id="main" class="go">
+<img class="icon" src="../img/icon.png" alt="" width="84" height="84">
+<h1>ふりがな<ruby>整備士<rp>(</rp><rt>せいびし</rt><rp>)</rp></ruby></h1>
+<p><ruby>自動車<rp>(</rp><rt>じどうしゃ</rt><rp>)</rp></ruby><ruby>整備士<rp>(</rp><rt>せいびし</rt><rp>)</rp></ruby>の<ruby>学科<rp>(</rp><rt>がっか</rt><rp>)</rp></ruby><ruby>試験<rp>(</rp><rt>しけん</rt><rp>)</rp></ruby>の<ruby>過去問<rp>(</rp><rt>かこもん</rt><rp>)</rp></ruby>に、ふりがなと7か<ruby>国語<rp>(</rp><rt>こくご</rt><rp>)</rp></ruby>の<ruby>参考<rp>(</rp><rt>さんこう</rt><rp>)</rp></ruby><ruby>訳<rp>(</rp><rt>やく</rt><rp>)</rp></ruby>を<ruby>付<rp>(</rp><rt>つ</rt><rp>)</rp></ruby>けたアプリです。</p>
+<p class="wait" role="status">ストアを<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>いています。<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>かないときは、<ruby>下<rp>(</rp><rt>した</rt><rp>)</rp></ruby>のボタンを<ruby>押<rp>(</rp><rt>お</rt><rp>)</rp></ruby>してください。</p>
+<div class="acts">
+<a class="btn" id="b-ios" href="https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&amp;ct=ig_story&amp;mt=8" rel="noopener">iPhone <ruby>版<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>（App Store）</a>
+<a class="btn" id="b-and" href="https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&amp;referrer=utm_source%3Dinstagram%26utm_campaign%3Dig_story" rel="noopener">Android <ruby>版<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>（Google Play）</a>
+</div>
+<p lang="en">Furigana Seibishi — past exam questions for Japan's auto mechanic test, with furigana and reference translations in 7 languages. Choose iPhone (App Store) or Android (Google Play).</p>
+<p><a href="../">アプリのくわしい<ruby>説明<rp>(</rp><rt>せつめい</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>む</a></p>
+</main></div></div>
+<script>(function(){var g=window.__go;if(!g)return;var a=document.getElementById('b-ios'),b=document.getElementById('b-and');if(a)a.href=g.ios;if(b)b.href=g.and;
+/* ボタンを描いてから飛ばす（ストアが開かなかったときに、押せるボタンが残るように） */
+if(g.os)location.replace(g.os==='ios'?g.ios:g.and)})()</script>
+<footer class="foot"><div class="w">
+<p class="disc" data-noruby>このアプリとサイトは個人が作成したもので、一般社団法人 日本自動車整備振興会連合会（日整連）の公認・監修は受けていません。公開されている過去問にふりがな・訳・解説を付けて提供することについては、2026年10月に日整連へ書面で問い合わせ、許諾は不要との回答を得ています。試験の正式な情報は、日整連と各地の自動車整備振興会の発表で確かめてください。<br>このサイトとアプリの解説・訳・ふりがな・独自の問題は、このサイトとアプリで作成したものです。著作権法で認められる場合を除き、転載・再配布と、AI の学習やデータセットへの利用（自動での収集を含みます）はお断りします（<a href="../about/editorial.html#use">利用について</a>）。<br><a href="../support.html">サポート</a>・<a href="../privacy.html">プライバシー</a><br>© 2026 のす工房（Nosu Works）</p>
+</div></footer>
+</body></html>
