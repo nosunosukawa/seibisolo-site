@@ -112,7 +112,7 @@ ${hre}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6827350748">
 <link rel="icon" href="@/img/icon.png"><link rel="apple-touch-icon" href="@/img/icon.png">
-<link rel="stylesheet" href="@/assets/site.css?v=20261110h">
+<link rel="stylesheet" href="@/assets/site.css?v=20261216a">
 ${uiJa?`<script>(function(){var d=document.documentElement,r=null,f=null;try{r=localStorage.getItem('ruby');f=localStorage.getItem('fs')}catch(e){}var ja=/^ja/i.test(navigator.language||'ja');if(r==='0'||(r===null&&ja))d.classList.add('noruby');if(f)d.classList.add(f)})()</script>`:`<script>(function(){try{var f=localStorage.getItem('fs');if(f)document.documentElement.classList.add(f)}catch(e){}})()</script>`}
 ${ld.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld})}</script>`:''}
 </head>`;
@@ -122,7 +122,7 @@ ${ld.length?`<script type="application/ld+json">${JSON.stringify({'@context':'ht
 <a class="skip" href="#main">${skip}</a>
 <div class="lang-row"><div class="w"><ul>${langs}</ul></div></div>
 <header class="top"><div class="w top-in">
-<a class="brand" href="@/">ふりがな整備士<small>${uiJa?'自動車整備士 学科試験の情報と過去問アプリ':'Japan automotive mechanic exam'}</small></a>
+<a class="brand" href="@/"><img class="brand-icon" src="@/img/icon.png" alt="" width="40" height="40"><span>ふりがな整備士<small>${uiJa?'自動車整備士 学科試験の情報と過去問アプリ':'Japan automotive mechanic exam'}</small></span></a>
 ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:''}
 <div class="tools">${search}${uiJa?`<button class="tool" id="t-ruby" type="button" aria-pressed="false"><span>ふりがな</span></button>`:''}<button class="tool" id="t-size" type="button" aria-pressed="false" aria-label="${uiJa?'文字を大きくする':(M.sizeLabel||'Text size')}" data-noruby><span>${uiJa?'文字＋':'A＋'}</span></button></div>
 </div></header>`;

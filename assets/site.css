@@ -221,3 +221,8 @@ html[lang=en] body,html[lang=vi] body,html[lang=id] body{line-height:1.7}
 .voice cite{font-style:normal;font-size:13px;color:var(--ink2)}
 .voice cite a,.voice cite a:visited{color:var(--ink2)}
 .hside p{color:#333}
+/* アプリのアイコンをロゴの横に（2026-12-16 社長「アイコンだけ入れておいて」。色は白黒のまま） */
+.brand{display:inline-flex;align-items:center;gap:12px}
+.brand-icon{width:40px;height:40px;border-radius:9px;flex:none;display:block}
+@media (max-width:600px){.brand-icon{width:34px;height:34px;border-radius:8px}.brand{gap:10px}}
+@media print{.brand-icon{display:none}}
