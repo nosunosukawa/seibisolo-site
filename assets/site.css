@@ -226,3 +226,14 @@ html[lang=en] body,html[lang=vi] body,html[lang=id] body{line-height:1.7}
 .brand-icon{width:40px;height:40px;border-radius:9px;flex:none;display:block}
 @media (max-width:600px){.brand-icon{width:34px;height:34px;border-radius:8px}.brand{gap:10px}}
 @media print{.brand-icon{display:none}}
+/* 2026-12-19 ふりがなを出したときの崩れ: 上のメニューが「アプ／リ」「困ったと／き」と字の途中で折れていた（アイコンを足して幅が足りなくなった）。メニューは折らず、入らない幅では検索の列を下の段へ */
+.nav{flex:none}.nav li,.nav a{white-space:nowrap}.tools{flex:none}.brand{min-width:0}
+@media(min-width:480px){.brand small{white-space:nowrap}}
+@media(max-width:1320px){.top-in{flex-wrap:wrap}.tools{flex:1 1 100%;justify-content:flex-end}}
+@media(max-width:860px){.nav{flex:1 1 100%}.tools{flex:1 1 100%;justify-content:flex-start}}
+/* ふりがなの分だけ行を高くする（小さい字の行でふりがなが上の行に重なっていた） */
+html:not(.noruby) .brand{line-height:1.7}html:not(.noruby) .brand small{line-height:1.9;margin-top:0}
+html:not(.noruby) .lang-row{line-height:1.8}
+html:not(.noruby) figcaption,html:not(.noruby) .src,html:not(.noruby) .crumb,html:not(.noruby) li small,html:not(.noruby) .foot h2,html:not(.noruby) .idx h3{line-height:2}
+/* 黒いボタンの上のふりがなは、ボタンの字の色で（灰色で読めなかった） */
+.search button rt,.btn rt{color:inherit}
