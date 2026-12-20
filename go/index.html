@@ -17,13 +17,13 @@
 <link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=20261110h">
 <script>
-/* 端末で行き先を振り分ける。?c= は出どころの印（英数字と _ だけ。無ければ ig_story）、?s= は utm_source（無ければ instagram）。 */
+/* 端末で行き先を振り分ける。?c= は出どころの印（英数字と _ だけ。無ければ ig_story）、?s= は utm_source（無ければ instagram）、?l= は Google Play の店頭の言語（無ければ ja。Facebook などのアプリ内ブラウザで英語の店頭が出るのを防ぐ）。 */
 (function(){
   var IOS='https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&ct=',
-      AND='https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&referrer=';
+      AND='https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&hl=';
   function pick(k,d){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search||'');return m&&/^[A-Za-z0-9_]{1,40}$/.test(m[1])?m[1]:d}
-  var c=pick('c','ig_story'),s=pick('s','instagram');
-  var ios=IOS+c+'&mt=8',and=AND+'utm_source%3D'+s+'%26utm_campaign%3D'+c;
+  var c=pick('c','ig_story'),s=pick('s','instagram'),l=pick('l','ja');
+  var ios=IOS+c+'&mt=8',and=AND+l+'&referrer=utm_source%3D'+s+'%26utm_campaign%3D'+c;
   var ua=navigator.userAgent||'',os='';
   if(/Android/i.test(ua))os='and';
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1))os='ios';
@@ -55,7 +55,7 @@ html.go-and .go .acts{flex-direction:column-reverse}
 <p class="wait" role="status">ストアを<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>いています。<ruby>開<rp>(</rp><rt>ひら</rt><rp>)</rp></ruby>かないときは、<ruby>下<rp>(</rp><rt>した</rt><rp>)</rp></ruby>のボタンを<ruby>押<rp>(</rp><rt>お</rt><rp>)</rp></ruby>してください。</p>
 <div class="acts">
 <a class="btn" id="b-ios" href="https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&amp;ct=ig_story&amp;mt=8" rel="noopener">iPhone <ruby>版<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>（App Store）</a>
-<a class="btn" id="b-and" href="https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&amp;referrer=utm_source%3Dinstagram%26utm_campaign%3Dig_story" rel="noopener">Android <ruby>版<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>（Google Play）</a>
+<a class="btn" id="b-and" href="https://play.google.com/store/apps/details?id=com.nosunosukawa.seibisolo&amp;hl=ja&amp;referrer=utm_source%3Dinstagram%26utm_campaign%3Dig_story" rel="noopener">Android <ruby>版<rp>(</rp><rt>ばん</rt><rp>)</rp></ruby>（Google Play）</a>
 </div>
 <p lang="en">Furigana Seibishi — past exam questions for Japan's auto mechanic test, with furigana and reference translations in 7 languages. Choose iPhone (App Store) or Android (Google Play).</p>
 <p><a href="../">アプリのくわしい<ruby>説明<rp>(</rp><rt>せつめい</rt><rp>)</rp></ruby>を<ruby>読<rp>(</rp><rt>よ</rt><rp>)</rp></ruby>む</a></p>
