@@ -237,3 +237,32 @@ html:not(.noruby) .lang-row{line-height:1.8}
 html:not(.noruby) figcaption,html:not(.noruby) .src,html:not(.noruby) .crumb,html:not(.noruby) li small,html:not(.noruby) .foot h2,html:not(.noruby) .idx h3{line-height:2}
 /* 黒いボタンの上のふりがなは、ボタンの字の色で（灰色で読めなかった） */
 .search button rt,.btn rt{color:inherit}
+/* 動画と画面（2026-12-25 社長「サイトにもPR動画とスクショを並べよう」「サイトには声なしバージョン」）。広い幅は動画の右に8枚、せまい幅は動画から横に並べて送る */
+.strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:72px;align-items:start;margin-top:32px}
+.pv{margin:0}
+.pv-box{position:relative;aspect-ratio:9/16;background:#F3F2EF;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pv-box video{display:block;width:100%;height:100%;object-fit:cover}
+.pv-play{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px 10px 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:700;line-height:1.4;white-space:nowrap;cursor:pointer}
+.pv-play::before{content:"";width:0;height:0;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pv-play:hover{background:#333}.pv-play[hidden]{display:none}.pv-play rt{color:inherit}
+.shots8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shots8 li{margin:0}
+.shots8 a{display:block;border-radius:10px;overflow:hidden}
+.shots8 a:hover{outline:2px solid var(--ink);outline-offset:2px}
+.shots8 img{width:100%;height:auto}
+.strip+.small{margin:22px 0 0}
+.shots a{display:block}
+.pv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.pv-row ol{margin:0;font-size:.95rem}
+.pcfig img{width:100%;border:1px solid var(--line);border-radius:10px}
+.pcfig{margin:0 0 20px}
+@media(max-width:980px){
+ .strip{--v:min(74vw,300px);--g:32px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);margin:20px calc(-1*var(--g)) 0;padding:0 var(--g) 14px}
+ .strip .pv{flex:none;width:var(--v);scroll-snap-align:start}
+ .strip .shots8{display:flex;gap:12px}
+ .strip .shots8 li{flex:none;width:calc(var(--v)*.8182);scroll-snap-align:start}
+ .strip+.small{margin-top:14px}
+}
+@media(max-width:860px){.strip{--g:20px}}
+@media(max-width:560px){.pv-row{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media print{.strip,.pv-row{display:none}}

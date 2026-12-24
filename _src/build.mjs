@@ -4,8 +4,9 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import kuromoji from 'kuromoji';
 const SRC=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.dirname(SRC),BASE='https://nosunosukawa.github.io/seibisolo-site/';
 const STORE='https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&ct=lp&mt=8';
+const PC='https://seibi-pc.bench100-coach.workers.dev'; // パソコン版（学校向け）の置き場。独自ドメインにしたら、ここだけ直す
 const LANGS=[['ja','日本語','./'],['en','English','en.html'],['ne','नेपाली','lang/ne.html'],['zh-Hans','中文','lang/zh.html'],['vi','Tiếng Việt','lang/vi.html'],['id','Bahasa Indonesia','lang/id.html'],['si','සිංහල','lang/si.html'],['my','မြန်မာ','lang/my.html']];
-const SECTIONS=[{title:'試験を知る',items:[['試験を知る','exam/'],['総合への変更','sogo.html'],['申込みのしかた','exam/apply.html'],['合格基準と合格率','exam/pass.html'],['2級の学科試験','exam/k2.html'],['3級の学科試験','exam/k3.html'],['1級の学科試験','exam/k1.html'],['母語が日本語でない人の勉強','exam/foreign.html'],['問題文によく出ることば','exam/words.html']]},{title:'アプリを知る',items:[['できること・できないこと','app/'],['収録している問題','app/contents.html'],['無料の範囲と料金','app/price.html'],['使い方','app/guide.html'],['実際の画面','screens.html']]},{title:'学校の先生へ',items:[['先生へのご案内','school/'],['印刷できる1枚','school/flyer.html']]},{title:'作り方と誤り',items:[['作っている人','about/'],['作り方の決まり','about/editorial.html'],['誤りの報告と訂正','about/errata.html'],['変更の記録','about/changelog.html'],['読みやすさの方針','about/accessibility.html']]},{title:'困ったとき',items:[['サポート','support.html'],['プライバシー','privacy.html']]}];
+const SECTIONS=[{title:'試験を知る',items:[['試験を知る','exam/'],['総合への変更','sogo.html'],['申込みのしかた','exam/apply.html'],['合格基準と合格率','exam/pass.html'],['2級の学科試験','exam/k2.html'],['3級の学科試験','exam/k3.html'],['1級の学科試験','exam/k1.html'],['母語が日本語でない人の勉強','exam/foreign.html'],['問題文によく出ることば','exam/words.html']]},{title:'アプリを知る',items:[['できること・できないこと','app/'],['収録している問題','app/contents.html'],['無料の範囲と料金','app/price.html'],['使い方','app/guide.html'],['動画と画面','screens.html']]},{title:'学校の先生へ',items:[['先生へのご案内','school/'],['印刷できる1枚','school/flyer.html']]},{title:'作り方と誤り',items:[['作っている人','about/'],['作り方の決まり','about/editorial.html'],['誤りの報告と訂正','about/errata.html'],['変更の記録','about/changelog.html'],['読みやすさの方針','about/accessibility.html']]},{title:'困ったとき',items:[['サポート','support.html'],['プライバシー','privacy.html']]}];
 const NAV=[['試験','exam/'],['アプリ','app/'],['先生へ','school/'],['作り方','about/'],['困ったとき','support.html']];
 const tok=await new Promise((ok,ng)=>kuromoji.builder({dicPath:path.join(SRC,'node_modules/kuromoji/dict')}).build((e,t)=>e?ng(e):ok(t)));
 const FIX=JSON.parse(fs.readFileSync(path.join(SRC,'data/ruby-fix.json'),'utf8'));
@@ -112,7 +113,7 @@ ${hre}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6827350748">
 <link rel="icon" href="@/img/icon.png"><link rel="apple-touch-icon" href="@/img/icon.png">
-<link rel="stylesheet" href="@/assets/site.css?v=20261219a">
+<link rel="stylesheet" href="@/assets/site.css?v=20261225a">
 ${uiJa?`<script>(function(){var d=document.documentElement,r=null,f=null;try{r=localStorage.getItem('ruby');f=localStorage.getItem('fs')}catch(e){}var ja=/^ja/i.test(navigator.language||'ja');if(r==='0'||(r===null&&ja))d.classList.add('noruby');if(f)d.classList.add(f)})()</script>`:`<script>(function(){try{var f=localStorage.getItem('fs');if(f)document.documentElement.classList.add(f)}catch(e){}})()</script>`}
 ${ld.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld})}</script>`:''}
 </head>`;
@@ -130,8 +131,8 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
   const foot=isJa?`<footer class="foot"><div class="w">
 <div class="foot-g">
 <div><h2>試験を知る</h2><ul><li><a href="@/sogo.html">総合への変更</a></li><li><a href="@/exam/apply.html">申込みのしかた</a></li><li><a href="@/exam/pass.html">合格基準と合格率</a></li><li><a href="@/exam/k2.html">2級の試験</a></li><li><a href="@/exam/k3.html">3級の試験</a></li><li><a href="@/exam/k1.html">1級の試験</a></li><li><a href="@/exam/foreign.html">母語が日本語でない人の勉強</a></li><li><a href="@/exam/words.html">問題文によく出ることば</a></li></ul></div>
-<div><h2>アプリを知る</h2><ul><li><a href="@/app/">できること・できないこと</a></li><li><a href="@/app/contents.html">収録している問題</a></li><li><a href="@/app/price.html">無料の範囲と料金</a></li><li><a href="@/app/guide.html">使い方</a></li><li><a href="@/screens.html">画面</a></li><li><a href="@/demo.html">5問を体験する</a></li></ul></div>
-<div><h2>学校・職場の方へ</h2><ul><li><a href="@/school/">先生へのご案内</a></li><li><a href="@/school/flyer.html">印刷できる1枚</a></li></ul></div>
+<div><h2>アプリを知る</h2><ul><li><a href="@/app/">できること・できないこと</a></li><li><a href="@/app/contents.html">収録している問題</a></li><li><a href="@/app/price.html">無料の範囲と料金</a></li><li><a href="@/app/guide.html">使い方</a></li><li><a href="@/screens.html">動画と画面</a></li><li><a href="@/demo.html">5問を体験する</a></li></ul></div>
+<div><h2>学校・職場の方へ</h2><ul><li><a href="@/school/">先生へのご案内</a></li><li><a href="@/school/#pc">学校のパソコンで使う</a></li><li><a href="@/school/flyer.html">印刷できる1枚</a></li></ul></div>
 <div><h2>作り方と誤り</h2><ul><li><a href="@/about/">作っている人</a></li><li><a href="@/about/editorial.html">作り方の決まり</a></li><li><a href="@/about/errata.html">誤りの報告と訂正</a></li><li><a href="@/about/changelog.html">変更の記録</a></li><li><a href="@/about/accessibility.html">読みやすさの方針</a></li></ul></div>
 <div><h2>困ったとき</h2><ul><li><a href="@/support.html">サポート</a></li><li><a href="@/privacy.html">プライバシー</a></li><li><a href="mailto:nosunosukawa@gmail.com">お問い合わせ</a></li></ul></div>
 </div>
@@ -148,8 +149,8 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
     body=`<div class="w">${crumbHtml}${sec?`<div class="layout">${side}<div class="content">${inner}</div></div>`:`<div class="single">${inner}</div>`}</div>`}
   if(isJa){body=addRuby(body)}
   const navR=isJa?addRuby(top):top,footR=isJa?addRuby(foot):foot;
-  let html=rel(head+'\n'+navR+'\n'+body+'\n'+footR+`\n<script src="@/assets/site.js?v=20261110d" defer></script>\n</body></html>\n`).replaceAll(STORE,STORE);
-  html=html.replaceAll('{{STORE}}',STORE);
+  let html=rel(head+'\n'+navR+'\n'+body+'\n'+footR+`\n<script src="@/assets/site.js?v=20261225a" defer></script>\n</body></html>\n`).replaceAll(STORE,STORE);
+  html=html.replaceAll('{{STORE}}',STORE).replaceAll('{{PC}}',PC);
   if(isJa&&!M.noindex){const pl=x=>x.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');searchIndex.push({u:here,t:(M.short||M.title),d:M.desc,h:[...pg.body.matchAll(/<h[23][^>]*>(.*?)<\/h[23]>/g)].map(x=>pl(x[1])).join(' '),b:pl(pg.body).slice(0,1500)})}
   const dest=path.join(ROOT,out);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
   if(!M.noindex)sitemap.push(`<url><loc>${canon}</loc><lastmod>${M.updated||'2026-11-09'}</lastmod></url>`);

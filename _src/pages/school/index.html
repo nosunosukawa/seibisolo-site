@@ -1,4 +1,4 @@
-<!--{"title":"整備士の学校の先生・職場の方へ 留学生の国家試験対策に","short":"学校の先生へ","desc":"留学生や外国人の社員の、自動車整備士の学科試験の勉強に。ふりがな・7か国語の参考訳つきの過去問アプリです。学校でのまとめ買い（iPhone・iPad）、授業での使い方、データの扱い、いま用意できていないことを正直に書きました。","h1":"学校の先生・職場の方へ","updated":"2026-12-16","toc":true,"article":true}-->
+<!--{"title":"整備士の学校の先生・職場の方へ 留学生の国家試験対策に","short":"学校の先生へ","desc":"留学生や外国人の社員の、自動車整備士の学科試験の勉強に。ふりがな・7か国語の参考訳つきの過去問アプリです。学校のパソコンで使うパソコン版、iPhone・iPad のまとめ買い、授業での使い方、データの扱い、いま用意できていないことを正直に書きました。","h1":"学校の先生・職場の方へ","updated":"2026-12-25","toc":true,"article":true}-->
 <p class="lead">整備は分かるのに、問題文が読めずに点が取れない。そんな学生・社員のための補助です。</p>
 <div class="acts"><a class="btn2" href="@/school/flyer.html">学生や同僚に渡せる1枚</a><a class="btn2" href="mailto:nosunosukawa@gmail.com?subject=%E5%AD%A6%E6%A0%A1%E3%81%A7%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">相談する</a></div>
 <h2 id="try">まず、先生ご自身で試す</h2>
@@ -6,6 +6,7 @@
 <li><a href="@/demo.html">ブラウザで5問を体験する</a>（Android・パソコンでも開けます）</li>
 <li>iPhone か iPad で、級ごとの「総合の予想問題」を解く（無料）</li>
 <li>学生の母語で、訳を読んでもらう</li>
+<li><a href="{{PC}}/t?demo" rel="noopener">見本の学校を開く</a>（パソコン版の先生の画面です。登録は要りません）</li>
 </ol>
 <h2 id="use">授業や補習での使い方の例</h2>
 <ul>
@@ -15,17 +16,53 @@
 <li><strong>段階を分ける:</strong> 訳とふりがなあり → 訳なし → ふりがなもなし</li>
 </ul>
 <p class="small">作者の考えた例で、効果を測ったものではありません。</p>
-<h2 id="buy">学校でまとめて買う（iPhone・iPad）</h2>
-<p>学校が Apple School Manager（Apple の学校向けの管理サイト）で、級ごとの年額を人数分まとめて買い、生徒に配れます。席を配られた生徒は、何も買わずに、その級の全問・合格パック・本番形式を使えます。</p>
+<h2 id="ways">学校で使う方法は2つ</h2>
+<div class="tbl"><table>
+<tr><th scope="col">くらべる所</th><th scope="col">パソコン版</th><th scope="col">iPhone・iPad のまとめ買い</th></tr>
+<tr><th scope="row">使うもの</th><td>学校や家のパソコン・iPad・スマホのブラウザ</td><td>生徒の iPhone・iPad に入れたアプリ</td></tr>
+<tr><th scope="row">先生の画面</th><td>あります（成績・宿題・授業）</td><td>ありません</td></tr>
+<tr><th scope="row">申し込む所</th><td>パソコン版の先生の画面</td><td>Apple School Manager</td></tr>
+<tr><th scope="row">お支払い</th><td>使い始めたあと、請求書で銀行振込</td><td>Apple School Manager の扱い</td></tr>
+<tr><th scope="row">解いた記録</th><td>生徒の名前を付けずに、サーバーに置きます</td><td>生徒の端末の中</td></tr>
+</table></div>
 <table>
-<caption>料金（1人・1年・税込み）</caption>
-<thead><tr><th scope="col">級</th><th scope="col">19席まで</th><th scope="col">20席目から</th></tr></thead>
+<caption>料金（1人・1年・税込み。どちらの方法も同じ）</caption>
+<thead><tr><th scope="col">級</th><th scope="col">19人まで</th><th scope="col">20人目から</th></tr></thead>
 <tbody>
 <tr><th scope="row">3級</th><td>980円</td><td>880円</td></tr>
 <tr><th scope="row">2級</th><td>1,500円</td><td>1,350円</td></tr>
 <tr><th scope="row">1級</th><td>1,800円</td><td>1,620円</td></tr>
 </tbody>
 </table>
+<h2 id="pc">学校のパソコンで使う（パソコン版）</h2>
+<p>ブラウザで開いて使う、学校・会社向けの版です。先生がコードを配ると、生徒はコードを入れるだけで始められます。家のパソコンやスマホでも、同じコードで続きから解けます。</p>
+<figure class="pcfig"><img src="@/img/pc/yousu.jpg" width="1400" height="858" alt="先生の画面。最近7日で解いた人の数、声をかけたい生徒、みんなが間違えた問題が並んでいる" loading="lazy"><figcaption>先生の画面。見本の学校のもので、生徒と記録は作り物です</figcaption></figure>
+<h3>先生ができること</h3>
+<ul>
+<li>声をかけたい生徒と、みんなが間違えた問題を見る</li>
+<li>範囲と期限を決めて、宿題を出す</li>
+<li>授業で問題を出して、みんなの答えを集める。ふりがな付きで大きく映す</li>
+<li>成績の表を、ファイル（CSV）に保存する</li>
+</ul>
+<h3>生徒ができること</h3>
+<figure class="pcfig"><img src="@/img/pc/mondai.jpg" width="1400" height="858" alt="生徒の画面。左にふりがなとネパール語の訳が付いた問題、右に解説が出ている" loading="lazy"><figcaption>生徒の画面。左が問題、右が解説です</figcaption></figure>
+<ul>
+<li>1〜3級の過去問を、ふりがなと7か国語の訳つきで解く（2級の一部は、問題文の訳がまだありません）</li>
+<li>本番と同じ問題数と時間で解く。間違えた問題だけを解き直す</li>
+</ul>
+<h3>始め方</h3>
+<ol>
+<li>パソコン版の先生の画面で申し込む。人数を入れると金額が出て、見積書も印刷できます</li>
+<li>名簿のエクセルを読み込む。組と、生徒のコードの札ができます</li>
+<li>学校のメールで知らせる。のす工房が学校を確かめると、問題が開きます</li>
+<li>札を配る</li>
+</ol>
+<p>1年ごとの契約です。次の年を自動で続けるかは、申し込みのときに選びます。お支払いは、使い始めてからです。請求書の日の翌月末までに、銀行振込でお願いします。先生のコードに料金はかかりません。</p>
+<div class="acts"><a class="btn" href="{{PC}}/guide" rel="noopener">パソコン版のくわしい案内</a><a class="btn2" href="{{PC}}/t?demo" rel="noopener">見本の学校を開く</a><a class="btn2" href="{{PC}}/" rel="noopener">生徒の画面をためす</a></div>
+<p class="small">見本とお試しに、登録は要りません。Chrome・Edge 109 以上か、Safari 16.4 以上で動きます。学校のネットで開けないときは、<a href="#ask">お知らせください</a>。App Store・Google Play のアプリとは別の契約で、アプリの記録は引き継がれません。</p>
+<h2 id="buy">学校でまとめて買う（iPhone・iPad）</h2>
+<p>学校が Apple School Manager（Apple の学校向けの管理サイト）で、級ごとの年額を人数分まとめて買い、生徒に配れます。席を配られた生徒は、何も買わずに、その級の全問・合格パック・本番形式を使えます。</p>
+<p>料金は、<a href="#ways">上の表</a>のとおりです。</p>
 <p class="small">級ごとに別のお申し込みです。同じ生徒に2つの級を配ることもできます。お支払いの方法は、Apple School Manager の扱いになります。</p>
 <h3>使える期間と自動更新</h3>
 <ul>
@@ -49,23 +86,27 @@
 <div class="card"><h3>できます</h3><ul class="ok">
 <li>学生が各自の iPhone・iPad・Android で使う</li>
 <li>学校が級ごとの年額を人数分まとめて買い、席を配る（iPhone・iPad）</li>
+<li>学校のパソコンで解き、先生が成績を見る（<a href="#pc">パソコン版</a>）</li>
 <li>買わずに予想問題を解く</li>
 <li>アカウントなしで使う</li>
 <li>解説の誤りを、先生から送る</li>
 </ul></div>
 <div class="card"><h3>できません</h3><ul class="ng">
 <li>Android でのまとめ買い（準備中）</li>
-<li>先生が学生の成績を見る管理画面</li>
+<li>アプリの中で、先生が学生の成績を見ること（パソコン版ならできます）</li>
 <li>問題・解説・訳の印刷やコピーの配布</li>
 </ul></div>
 </div>
 <h2 id="data">個人情報とデータ</h2>
 <ul>
-<li>アカウントの登録はありません。氏名やメールアドレスを求めません。</li>
-<li>勉強の記録は端末の中だけです。送るのは、みんなで模試に参加したときの成績と、「送る」を選んだ人の模試を解いた回数だけです。外部の解析ツールや広告はありません。</li>
-<li>解いた記録は、学生の端末と、本人が選んだときの本人の iCloud にだけ保存されます。</li>
+<li>アプリには、アカウントの登録がありません。氏名やメールアドレスを求めません。</li>
+<li>アプリの勉強の記録は、端末の中だけです。送るのは、みんなで模試に参加したときの成績と、「送る」を選んだ人の模試を解いた回数だけです。外部の解析ツールや広告はありません。</li>
+<li>アプリで解いた記録は、学生の端末と、本人が選んだときの本人の iCloud にだけ保存されます。</li>
 </ul>
-<p><a href="@/privacy.html">プライバシーポリシー</a></p>
+<ul>
+<li>パソコン版では、生徒の名前は預かりません。コードの番号と、解いた記録を、サーバーに置きます（<a href="{{PC}}/privacy" rel="noopener">生徒の情報の扱い</a>・<a href="{{PC}}/safety" rel="noopener">安全についての回答書</a>）。</li>
+</ul>
+<p><a href="@/privacy.html">アプリとこのサイトのプライバシーポリシー</a></p>
 <h2 id="trust">内容の確かさ</h2>
 <ul>
 <li>問題文・選択肢・正解は、問題用紙と正答表で照らし合わせています。</li>

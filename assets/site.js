@@ -29,6 +29,14 @@
     sel.value=first;show(first);sel.addEventListener('change',function(){set('wlang',sel.value);show(sel.value)});
   }
 
+  // 動画: 黒いボタンを押すと始まる。押すまでは読み込まない。終わったら表紙に戻す
+  [].forEach.call(document.querySelectorAll('.pv-box'),function(b){var v=b.querySelector('video'),p=b.querySelector('.pv-play');if(!v||!p)return;
+    function rest(){v.controls=false;p.hidden=false}
+    rest();
+    p.addEventListener('click',function(){v.controls=true;p.hidden=true;var r=v.play();if(r&&r.catch)r.catch(function(){});v.focus()});
+    v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();v.load();rest()});
+  });
+
   // 試験までの日数
   [].forEach.call(document.querySelectorAll('[data-until]'),function(n){var t=new Date(n.dataset.until+'T00:00:00+09:00')-new Date(),dd=Math.ceil(t/864e5);if(dd>0)n.textContent=n.dataset.pre+dd+n.dataset.post});
   // サイト内検索（サーバーへ送らない）
