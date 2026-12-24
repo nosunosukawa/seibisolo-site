@@ -29,12 +29,17 @@
     sel.value=first;show(first);sel.addEventListener('change',function(){set('wlang',sel.value);show(sel.value)});
   }
 
-  // 動画: 黒いボタンを押すと始まる。押すまでは読み込まない。終わったら表紙に戻す
+  // 動画: 黒いボタンを押すと、その場で始まる（押すまでは読み込まない）。終わったら、まっさらな部品に替えて表紙に戻す
+  // （Safari は標準の操作ボタンを消しても影が残る）。この仕掛けが動かないときは、ボタンが動画のファイルを開く
   [].forEach.call(document.querySelectorAll('.pv-box'),function(b){var v=b.querySelector('video'),p=b.querySelector('.pv-play');if(!v||!p)return;
-    function rest(){v.controls=false;p.hidden=false}
-    rest();
-    p.addEventListener('click',function(){v.controls=true;p.hidden=true;var r=v.play();if(r&&r.catch)r.catch(function(){});v.focus()});
-    v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();v.load();rest()});
+    var fresh=v.cloneNode(true);
+    function back(){var n=fresh.cloneNode(true),f=document.activeElement===v;v.parentNode.replaceChild(n,v);v=n;p.hidden=false;if(f)p.focus({preventScroll:true})}
+    function end(){if(v.webkitDisplayingFullscreen){v.addEventListener('webkitendfullscreen',back);v.webkitExitFullscreen();return}
+      if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();back()}
+    p.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+      // 標準の操作ボタンは、画面に触れるかキーを押したときに出す（出だしに影がかからないように）
+      ['pointerdown','pointermove','keydown','pause'].forEach(function(t){v.addEventListener(t,function(){v.controls=true},{once:true})});
+      p.hidden=true;v.tabIndex=0;v.addEventListener('ended',end);var r=v.play();if(r&&r.catch)r.catch(function(){v.controls=true});v.focus({preventScroll:true})});
   });
 
   // 試験までの日数
