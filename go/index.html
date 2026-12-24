@@ -96,7 +96,7 @@ function friend(g){
   document.getElementById('fr-t').innerHTML=h;
   var q=document.getElementById('fr-p');
   if(g.p)q.innerHTML=rb('友','とも')+'だちは<b>'+(+g.p)+'</b>'+rb('問','もん')+' '+rb('正解','せいかい');else q.style.display='none';
-  document.getElementById('b-app').href='seibisolo://friend?t='+g.t+(g.p?'&p='+g.p:'');
+  document.getElementById('b-app').href='seibisolo://friend?t='+g.t+(g.p?'&p='+g.p:'')+((/^#u=([a-z]{0,10}\.[A-Za-z0-9_-]{0,80})$/.exec(location.hash||'')||[])[1]?'&u='+location.hash.slice(3):'');
 }})()</script>
 <footer class="foot"><div class="w">
 <p class="disc" data-noruby>このアプリとサイトは個人が作成したもので、一般社団法人 日本自動車整備振興会連合会（日整連）の公認・監修は受けていません。公開されている過去問にふりがな・訳・解説を付けて提供することについては、2026年10月に日整連へ書面で問い合わせ、許諾は不要との回答を得ています。試験の正式な情報は、日整連と各地の自動車整備振興会の発表で確かめてください。<br>このサイトとアプリの解説・訳・ふりがな・独自の問題は、このサイトとアプリで作成したものです。著作権法で認められる場合を除き、転載・再配布と、AI の学習やデータセットへの利用（自動での収集を含みます）はお断りします（<a href="../about/editorial.html#use">利用について</a>）。<br><a href="../support.html">サポート</a>・<a href="../privacy.html">プライバシー</a><br>© 2026 のす工房（Nosu Works）</p>
