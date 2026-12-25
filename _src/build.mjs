@@ -4,7 +4,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import kuromoji from 'kuromoji';
 const SRC=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.dirname(SRC),BASE='https://nosunosukawa.github.io/seibisolo-site/';
 const STORE='https://apps.apple.com/app/apple-store/id6827350748?pt=129256714&ct=lp&mt=8';
-const PC='https://seibi-pc.bench100-coach.workers.dev'; // パソコン版（学校向け）の置き場。独自ドメインにしたら、ここだけ直す
+const PC='https://furigana-seibishi.com'; // パソコン版（学校向け）の住所（12/25 に専用の住所へ）。変わったら、ここだけ直す
 const LANGS=[['ja','日本語','./'],['en','English','en.html'],['ne','नेपाली','lang/ne.html'],['zh-Hans','中文','lang/zh.html'],['vi','Tiếng Việt','lang/vi.html'],['id','Bahasa Indonesia','lang/id.html'],['si','සිංහල','lang/si.html'],['my','မြန်မာ','lang/my.html']];
 const SECTIONS=[{title:'試験を知る',items:[['試験を知る','exam/'],['総合への変更','sogo.html'],['申込みのしかた','exam/apply.html'],['合格基準と合格率','exam/pass.html'],['2級の学科試験','exam/k2.html'],['3級の学科試験','exam/k3.html'],['1級の学科試験','exam/k1.html'],['母語が日本語でない人の勉強','exam/foreign.html'],['問題文によく出ることば','exam/words.html']]},{title:'アプリを知る',items:[['できること・できないこと','app/'],['収録している問題','app/contents.html'],['無料の範囲と料金','app/price.html'],['使い方','app/guide.html'],['動画と画面','screens.html']]},{title:'学校の先生へ',items:[['先生へのご案内','school/'],['印刷できる1枚','school/flyer.html']]},{title:'作り方と誤り',items:[['作っている人','about/'],['作り方の決まり','about/editorial.html'],['誤りの報告と訂正','about/errata.html'],['変更の記録','about/changelog.html'],['読みやすさの方針','about/accessibility.html']]},{title:'困ったとき',items:[['サポート','support.html'],['プライバシー','privacy.html']]}];
 const NAV=[['試験','exam/'],['アプリ','app/'],['先生へ','school/'],['作り方','about/'],['困ったとき','support.html']];
