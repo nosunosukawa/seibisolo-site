@@ -90,7 +90,8 @@ for(const pg of all){
   const langs=LANGS.map(([l,n,u])=>{const cur=(u==='./'?'':u)===here;return `<li lang="${l}"><a href="@/${u==='./'?'':u}"${cur?' class="now" aria-current="page"':''}>${n}</a></li>`}).join('');
   const ld=[];
   if(crumbs.length||here!==''){ld.push({'@type':'BreadcrumbList',itemListElement:[{name:nameHome,item:BASE},...crumbs.map(([t,u])=>({name:t,item:BASE+u})),{name:M.short||M.title,item:canon}].map((x,i)=>({'@type':'ListItem',position:i+1,...x}))})}
-  if(M.article)ld.push({'@type':'Article',headline:M.title,...(M.published?{datePublished:M.published}:{}),dateModified:M.updated,inLanguage:lang,mainEntityOfPage:canon,image:BASE+'img/og.png',author:{'@type':'Organization',name:'のす工房（Nosu Works）'},publisher:{'@type':'Organization',name:'のす工房（Nosu Works）'}});
+  if(M.article)ld.push({'@type':'Article',headline:M.title,...(M.published?{datePublished:M.published}:{}),dateModified:M.updated,inLanguage:lang,mainEntityOfPage:canon,image:BASE+(M.image||'img/og.png'),author:{'@type':'Organization',name:'のす工房（Nosu Works）'},publisher:{'@type':'Organization',name:'のす工房（Nosu Works）'}});
+  if(M.image)ld.push({'@type':'WebPage','@id':canon,url:canon,name:M.title,primaryImageOfPage:{'@type':'ImageObject',url:BASE+M.image,width:M.imageSize[0],height:M.imageSize[1]}}); // 検索で使ってほしい絵
   if(M.ld)ld.push(...M.ld);
   const uiJa=isJa;
   const head=`<!doctype html>
@@ -98,7 +99,7 @@ for(const pg of all){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noai, noimageai">
+<meta name="robots" content="noai, noimageai${M.image?', max-image-preview:large':''}">
 <title>${M.title}${M.title.includes('ふりがな整備士')?'':'｜ふりがな整備士'}</title>
 <meta name="description" content="${M.desc}">
 ${M.noindex?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${canon}">`}
@@ -108,12 +109,12 @@ ${hre}
 <meta property="og:type" content="${M.article?'article':'website'}">
 <meta property="og:url" content="${canon}">
 <meta property="og:site_name" content="ふりがな整備士">
-<meta property="og:image" content="${BASE}img/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="${BASE}${M.image||'img/og.png'}">
+<meta property="og:image:width" content="${M.imageSize?M.imageSize[0]:1200}"><meta property="og:image:height" content="${M.imageSize?M.imageSize[1]:630}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6827350748">
 <link rel="icon" href="@/img/icon.png"><link rel="apple-touch-icon" href="@/img/icon.png">
-<link rel="stylesheet" href="@/assets/site.css?v=20261225a">
+<link rel="stylesheet" href="@/assets/site.css?v=20261228a">
 ${uiJa?`<script>(function(){var d=document.documentElement,r=null,f=null;try{r=localStorage.getItem('ruby');f=localStorage.getItem('fs')}catch(e){}var ja=/^ja/i.test(navigator.language||'ja');if(r==='0'||(r===null&&ja))d.classList.add('noruby');if(f)d.classList.add(f)})()</script>`:`<script>(function(){try{var f=localStorage.getItem('fs');if(f)document.documentElement.classList.add(f)}catch(e){}})()</script>`}
 ${ld.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld})}</script>`:''}
 </head>`;
@@ -130,7 +131,7 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
   const pageFoot=M.updated?`<div class="pagefoot">${isJa?`このページの更新日: ${M.updated}　・　<a href="@/about/errata.html">このページの誤りを知らせる</a>`:`${M.updatedLabel||'Last updated'}: ${M.updated} · <a href="mailto:nosunosukawa@gmail.com">${M.errLabel||'Report a mistake'}</a>`}</div>`:'';
   const foot=isJa?`<footer class="foot"><div class="w">
 <div class="foot-g">
-<div><h2>試験を知る</h2><ul><li><a href="@/sogo.html">総合への変更</a></li><li><a href="@/exam/apply.html">申込みのしかた</a></li><li><a href="@/exam/pass.html">合格基準と合格率</a></li><li><a href="@/exam/k2.html">2級の試験</a></li><li><a href="@/exam/k3.html">3級の試験</a></li><li><a href="@/exam/k1.html">1級の試験</a></li><li><a href="@/exam/foreign.html">母語が日本語でない人の勉強</a></li><li><a href="@/exam/words.html">問題文によく出ることば</a></li></ul></div>
+<div><h2>試験を知る</h2><ul><li><a href="@/sogo.html">総合への変更</a></li><li><a href="@/exam/apply.html">申込みのしかた</a></li><li><a href="@/exam/pass.html">合格基準と合格率</a></li><li><a href="@/exam/k2.html">2級の試験</a></li><li><a href="@/shikumi/at.html">オートマのしくみ</a></li><li><a href="@/exam/k3.html">3級の試験</a></li><li><a href="@/exam/k1.html">1級の試験</a></li><li><a href="@/exam/foreign.html">母語が日本語でない人の勉強</a></li><li><a href="@/exam/words.html">問題文によく出ることば</a></li></ul></div>
 <div><h2>アプリを知る</h2><ul><li><a href="@/app/">できること・できないこと</a></li><li><a href="@/app/contents.html">収録している問題</a></li><li><a href="@/app/price.html">無料の範囲と料金</a></li><li><a href="@/app/guide.html">使い方</a></li><li><a href="@/screens.html">動画と画面</a></li><li><a href="@/demo.html">5問を体験する</a></li></ul></div>
 <div><h2>学校・職場の方へ</h2><ul><li><a href="@/school/">先生へのご案内</a></li><li><a href="@/school/#pc">学校のパソコンで使う</a></li><li><a href="@/school/flyer.html">印刷できる1枚</a></li></ul></div>
 <div><h2>作り方と誤り</h2><ul><li><a href="@/about/">作っている人</a></li><li><a href="@/about/editorial.html">作り方の決まり</a></li><li><a href="@/about/errata.html">誤りの報告と訂正</a></li><li><a href="@/about/changelog.html">変更の記録</a></li><li><a href="@/about/accessibility.html">読みやすさの方針</a></li></ul></div>

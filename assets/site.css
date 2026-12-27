@@ -270,3 +270,10 @@ html:not(.noruby) figcaption,html:not(.noruby) .src,html:not(.noruby) .crumb,htm
 .shots2 figcaption{margin-top:8px;font-size:.85rem;color:var(--ink2);line-height:1.6}
 @media(max-width:560px){.shots2{grid-template-columns:minmax(0,1fr)}.shots2 figure:first-child img{width:72%}}
 @media print{.strip,.pv-row{display:none}}
+/* しくみのページ */
+.sk{margin:0 0 20px}.sk img{width:100%;border-radius:12px}.sk figcaption{font-size:14px;margin-top:10px}
+.sk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;margin:0 16px 0 0;color:var(--ink);font-weight:700}.chip i{width:14px;height:14px;border-radius:3px;flex:none}
+.qc{padding-left:1.8em;list-style:none;counter-reset:q}.qc li{counter-increment:q;position:relative;margin:0 0 10px}.qc li::before{content:"（"counter(q)"）";position:absolute;left:-2.3em}
+.qa{list-style:none;padding:0}
+.sk-t th[scope=row]{width:20%;min-width:4em}
