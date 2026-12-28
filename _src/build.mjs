@@ -114,7 +114,7 @@ ${hre}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6827350748">
 <link rel="icon" href="@/img/icon.png"><link rel="apple-touch-icon" href="@/img/icon.png">
-<link rel="stylesheet" href="@/assets/site.css?v=20261228a">
+<link rel="stylesheet" href="@/assets/site.css?v=20261228b">
 ${uiJa?`<script>(function(){var d=document.documentElement,r=null,f=null;try{r=localStorage.getItem('ruby');f=localStorage.getItem('fs')}catch(e){}var ja=/^ja/i.test(navigator.language||'ja');if(r==='0'||(r===null&&ja))d.classList.add('noruby');if(f)d.classList.add(f)})()</script>`:`<script>(function(){try{var f=localStorage.getItem('fs');if(f)document.documentElement.classList.add(f)}catch(e){}})()</script>`}
 ${ld.length?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':ld})}</script>`:''}
 </head>`;
@@ -131,7 +131,7 @@ ${uiJa?`<nav class="nav" aria-label="サイトの案内"><ul>${nav}</ul></nav>`:
   const pageFoot=M.updated?`<div class="pagefoot">${isJa?`このページの更新日: ${M.updated}　・　<a href="@/about/errata.html">このページの誤りを知らせる</a>`:`${M.updatedLabel||'Last updated'}: ${M.updated} · <a href="mailto:nosunosukawa@gmail.com">${M.errLabel||'Report a mistake'}</a>`}</div>`:'';
   const foot=isJa?`<footer class="foot"><div class="w">
 <div class="foot-g">
-<div><h2>試験を知る</h2><ul><li><a href="@/sogo.html">総合への変更</a></li><li><a href="@/exam/apply.html">申込みのしかた</a></li><li><a href="@/exam/pass.html">合格基準と合格率</a></li><li><a href="@/exam/k2.html">2級の試験</a></li><li><a href="@/shikumi/at.html">オートマのしくみ</a></li><li><a href="@/exam/k3.html">3級の試験</a></li><li><a href="@/exam/k1.html">1級の試験</a></li><li><a href="@/exam/foreign.html">母語が日本語でない人の勉強</a></li><li><a href="@/exam/words.html">問題文によく出ることば</a></li></ul></div>
+<div><h2>試験を知る</h2><ul><li><a href="@/sogo.html">総合への変更</a></li><li><a href="@/exam/apply.html">申込みのしかた</a></li><li><a href="@/exam/pass.html">合格基準と合格率</a></li><li><a href="@/exam/k2.html">2級の試験</a></li><li><a href="@/shikumi/at.html">オートマのしくみ</a></li><li><a href="@/shikumi/ths.html">ハイブリッドのしくみ</a></li><li><a href="@/shikumi/ac.html">カーエアコンのしくみ</a></li><li><a href="@/shikumi/dct.html">デュアルクラッチのしくみ</a></li><li><a href="@/exam/k3.html">3級の試験</a></li><li><a href="@/exam/k1.html">1級の試験</a></li><li><a href="@/exam/foreign.html">母語が日本語でない人の勉強</a></li><li><a href="@/exam/words.html">問題文によく出ることば</a></li></ul></div>
 <div><h2>アプリを知る</h2><ul><li><a href="@/app/">できること・できないこと</a></li><li><a href="@/app/contents.html">収録している問題</a></li><li><a href="@/app/price.html">無料の範囲と料金</a></li><li><a href="@/app/guide.html">使い方</a></li><li><a href="@/screens.html">動画と画面</a></li><li><a href="@/demo.html">5問を体験する</a></li></ul></div>
 <div><h2>学校・職場の方へ</h2><ul><li><a href="@/school/">先生へのご案内</a></li><li><a href="@/school/#pc">学校のパソコンで使う</a></li><li><a href="@/school/flyer.html">印刷できる1枚</a></li></ul></div>
 <div><h2>作り方と誤り</h2><ul><li><a href="@/about/">作っている人</a></li><li><a href="@/about/editorial.html">作り方の決まり</a></li><li><a href="@/about/errata.html">誤りの報告と訂正</a></li><li><a href="@/about/changelog.html">変更の記録</a></li><li><a href="@/about/accessibility.html">読みやすさの方針</a></li></ul></div>

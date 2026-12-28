@@ -277,3 +277,5 @@ html:not(.noruby) figcaption,html:not(.noruby) .src,html:not(.noruby) .crumb,htm
 .qc{padding-left:1.8em;list-style:none;counter-reset:q}.qc li{counter-increment:q;position:relative;margin:0 0 10px}.qc li::before{content:"（"counter(q)"）";position:absolute;left:-2.3em}
 .qa{list-style:none;padding:0}
 .sk-t th[scope=row]{width:20%;min-width:4em}
+.sk-t th,.sk-t td:nth-child(2){white-space:nowrap}
+@media(max-width:480px){.sk-m th,.sk-m td{padding-right:8px;font-size:15px}}
